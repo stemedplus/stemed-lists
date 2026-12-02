@@ -1,0 +1,11 @@
+{
+  "bars": [
+    {
+      "file": "site/index.html",
+      "current": "https://stemedplus.github.io/stemed-groups/"
+    }
+  ],
+  "asset_dirs": [
+    "site"
+  ]
+}
