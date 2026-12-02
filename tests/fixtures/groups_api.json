@@ -1,0 +1,8 @@
+[
+ {"id": 11, "name": "Physics Teaching Circle", "slug": "physics-teaching-circle", "status": "public", "link": "https://stemedplus.org/stemed-groups/physics-teaching-circle/", "description": {"raw": "For physics instructors sharing classroom activities. Our site: https://physicscircle.stemedplus.org/ &amp; more."}, "date_created": "2026-10-01T10:00:00", "last_activity": null, "enable_forum": true, "avatar_urls": {"thumb": "https://hcommons.org/app/plugins/buddypress/bp-core/images/mystery-group-50.png"}},
+ {"id": 12, "name": "Advisory Board", "slug": "advisory-board", "status": "private", "link": "https://stemedplus.org/stemed-groups/advisory-board/", "description": {"raw": "Private space for the Advisory Board."}, "date_created": "2026-09-01T10:00:00", "enable_forum": true, "avatar_urls": {"thumb": "https://hcommons.org/app/uploads/group-avatars/12/x-bpthumb.png"}},
+ {"id": 13, "name": "STEMEd+ Showcase &#8211; Groups", "slug": "stemed-showcase-groups", "status": "public", "link": "https://stemedplus.org/stemed-groups/stemed-showcase-groups/", "description": {"raw": "Demo"}},
+ {"id": 14, "name": "Scott&#8217;s Test Group", "slug": "scotts-test-group", "status": "public", "description": {"raw": "Group test"}},
+ {"id": 15, "name": "Chemistry Education Research", "slug": "chem-ed-research", "status": "public", "link": "https://stemedplus.org/stemed-groups/chem-ed-research/", "description": {"rendered": "<p>Discussion of <b>chemistry</b> education research.</p>"}, "date_created": "2026-11-01T10:00:00", "enable_forum": false},
+ {"id": 16, "name": "Secret Committee", "slug": "secret", "status": "hidden", "description": {"raw": "Hidden"}}
+]
