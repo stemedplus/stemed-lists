@@ -73,7 +73,7 @@ class RelatedTest(unittest.TestCase):
                   {"id": 3, "name": "C", "status": "public"}, {"id": 4, "name": "Private", "status": "private"}]
         people = {1: ["u1", "u2", "u3"], 2: ["u1", "u2"], 3: ["u3"]}
         def get(url):
-            gid = int(url.split("/groups/")[1].split("/")[0]); page = int(url.rsplit("page=", 1)[1])
+            gid = int(url.split("/groups/")[1].split("/")[0]); page = int(url.split("&page=")[1].split("&")[0])
             names = people.get(gid, [])
             return [{"user_login": n} for n in names] if page == 1 else []
         groups.add_related(listed, get)
