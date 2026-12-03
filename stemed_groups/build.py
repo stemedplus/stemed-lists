@@ -43,6 +43,8 @@ def _previous():
 def build(out: Path, from_file=None, now=None) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
     found, status = gather(from_file, None if from_file else _previous)
+    if status.get("ok") and not from_file:
+        groups.add_related(found)                            # member counts and related lists (counts only)
     data = {
         "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "status": status,

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STEMEd+ Groups · STEMEd+ Commons</title>
-<meta name="description" content="Find a STEMEd+ Commons group, check which groups you're already in, and start your own.">
+<title>STEMEd+ Lists · STEMEd+ Commons</title>
+<meta name="description" content="STEMEd+ email lists: find a list to join, check which you're on, and set one up for your organization.">
 <link rel="stylesheet" href="stemedplus-theme.css">
 <style>
   @font-face { font-family: Manrope; src: url("manrope.woff") format("woff"); font-weight: 200 800; font-display: swap; }
@@ -43,6 +43,9 @@
   .act.in { background: var(--pale); color: var(--green); border-color: #9cc09c; }
   .card .note { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
   .card .more { margin-top: auto; font-size: 14px; }
+  .card .count { margin: -4px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .card .related { margin: 0; font-size: 14px; }
+  .card:target { outline: 3px solid var(--green); outline-offset: 2px; }
   .check { max-width: 760px; }
   .check label { display: block; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
   .check .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -72,12 +75,12 @@
 <div class="sp-bar"><div class="sp-in"><a class="sp-logo" href="https://stemedplus.org/"><img src="stemedplus-commons-logo-white.png" alt="STEMEd+ Commons home" width="263" height="91"></a><input type="checkbox" id="sp-menu-toggle" class="sp-toggle"><label for="sp-menu-toggle" class="sp-burger"><span class="sp-burger-icon" aria-hidden="true"></span>Menu</label><nav class="sp-nav" aria-label="STEMEd+ Commons"><ul class="sp-top"><li class="sp-has"><a href="https://stemedplus.org/stemed-features/">Features</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><ul class="sp-sub"><li><a href="https://works.hcommons.org/collections/stemedplus/records?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Library</a></li><li><a href="https://stemedplus.org/sites/">STEMEd+ Sites</a></li><li><a href="https://stemedplus.profile.hcommons.org/members/">STEMEd+ Members</a></li><li><a href="https://stemedplus.org/stemed-groups/">STEMEd+ Groups</a></li></ul></li><li class="sp-has"><a href="https://stemedplus.org/stemed-resources/">Resources</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><ul class="sp-sub"><li><a href="https://stemedplus.org/stemed-commons-frequently-asked-questions/">STEMEd+ Commons FAQ</a></li><li><a href="https://theseekershub.stemedplus.org/">The Seekers’ Hub: A Job Board</a></li><li><a href="https://stemedplus.org/stemed-collaborators/">Find Collaborators</a></li><li><a href="https://stemedplus.github.io/stemed-funding/">Find Funding</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/">STEMEd+ Digest</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/">STEMEd+ Graduate Programs</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/">STEMEd+ Conferences</a></li><li><a href="https://stemedplus.github.io/stemed-professional-learning/">Professional Learning: K-12, Informal Education</a></li><li><a href="https://stemedplus.github.io/stemed-faculty-development/">STEMEd+ Faculty Development</a></li><li><a href="https://stemedplus.github.io/stemed-deadlines/">STEMEd+ Deadlines</a></li></ul></li><li class="sp-has"><a href="https://stemedplus.org/about/">Learn More</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><ul class="sp-sub"><li><a href="https://stemedplus.org/about/">About</a></li><li><a href="https://stemedplus.org/learn-more/">Governance</a></li><li><a href="https://stemedplus.org/vision-research/">Vision &amp; Research</a></li><li><a href="https://support.hcommons.org/">Help &amp; Support</a></li></ul></li><li><a href="https://stemedplus.org/collaborate/">Partner with Us</a></li><li><a href="https://stemedplus.org/contact-us/">Contact Us</a></li><li><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li><li><a href="https://stemedplus.org/stemed-commons-frequently-asked-questions/">Get Started &amp; FAQs</a></li></ul></nav><a class="sp-login" href="https://stemedplus.org/wp-login.php">Log in</a></div></div>
 <header class="hero">
   <div class="wrap">
-    <h1>STEMEd+ Groups</h1>
-    <p>Find a group, check which ones you're already in, or start your own. Groups are discussion lists and shared spaces on STEMEd+ Commons.</p>
+    <h1>STEMEd+ Lists</h1>
+    <p>Email lists for STEMEd+ communities and organizations. Join one and every post comes to your inbox; reply from your email to answer. Every STEMEd+ member also gets the monthly STEMEd+ roundup.</p>
     <nav class="jump" aria-label="On this page">
-      <a href="#find">Find a group</a>
-      <a href="#check">Check your groups</a>
-      <a href="#start">Start a group</a>
+      <a href="#find">Find a list</a>
+      <a href="#check">Check your lists</a>
+      <a href="#start">Set up a list</a>
     </nav>
   </div>
 </header>
@@ -85,23 +88,24 @@
 <main class="wrap" id="main">
 
 <section id="find" aria-labelledby="find-h">
-  <h2 id="find-h">Find a group</h2>
-  <p class="lead" id="find-lead">Loading groups…</p>
+  <h2 id="find-h">Find a list</h2>
+  <p class="lead" id="find-lead">Loading lists…</p>
   <details class="how">
     <summary>How joining works</summary>
     <ol>
       <li>You need a free STEMEd+ Commons account. <a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a> if you don't have one yet.</li>
       <li>Sign in at <a href="https://stemedplus.org/wp-login.php">stemedplus.org</a>.</li>
-      <li>Open the group and press its Join button. Private groups have a button to ask to join; a moderator approves you.</li>
-      <li>To get the group's posts by email, open the group's email settings and choose every message or a daily digest.</li>
+      <li>Open the list and press its Join button. Private lists have a button to ask to join; a moderator approves you.</li>
+      <li>Posts come to you by email. To get fewer, open the list's Email Options and choose a daily digest or weekly summary.</li>
+      <li>To post, reply to an email or start a thread on the list's page. Start the subject with a tag so people can sort their mail: [Job], [CFP], [Funding], [Event], [Question], or [Resource].</li>
     </ol>
   </details>
   <ul class="cards" id="cards" aria-live="polite"></ul>
 </section>
 
 <section id="check" aria-labelledby="check-h">
-  <h2 id="check-h">Check your groups</h2>
-  <p class="lead">Enter your STEMEd+ username to see which groups you're in and join the rest in one click each.</p>
+  <h2 id="check-h">Check your lists</h2>
+  <p class="lead">Enter your STEMEd+ username to see which lists you're on and join the rest in one click each.</p>
   <form id="check-form" class="check" novalidate>
     <label for="who">Your STEMEd+ username or profile link</label>
     <div class="row">
@@ -115,24 +119,26 @@
 </section>
 
 <section id="start" aria-labelledby="start-h">
-  <h2 id="start-h">Start a group</h2>
-  <p class="lead">Any STEMEd+ member can start a group for a project, course, committee, or community. It takes about ten minutes, and it appears here within a day.</p>
-  <p class="lead"><strong>Easiest way:</strong> answer a few questions in the <a href="https://stemedplus.github.io/stemed-start-here/group-builder/">Group Builder</a>. It writes your description, settings, group picture, and welcome post, ready to paste. Or follow these steps yourself:</p>
+  <h2 id="start-h">Set up a list</h2>
+  <p class="lead">Lists are for organizations, projects, and communities that need to reach their members: a society section, a research network, a project team, a course. If you just want STEMEd+ news, you don't need your own list.</p>
+  <p class="lead"><strong>Easiest way:</strong> answer a few questions in the <a href="https://stemedplus.github.io/stemed-start-here/group-builder/">List Builder</a>. It writes the description, settings, picture, and first post, ready to paste. Questions? <a href="https://stemedplus.org/contact-us/">Contact us</a>.</p>
+  <details class="how">
+    <summary>Or set one up yourself</summary>
   <ol class="steps">
     <li><strong>Sign in</strong> at <a href="https://stemedplus.org/wp-login.php">stemedplus.org</a>.</li>
     <li><strong>Open <a href="https://stemedplus.org/stemed-groups/create/step/group-details/">Create a STEMEd+ Group</a></strong> and give the group a short, plain name people will search for.</li>
     <li><strong>Describe it.</strong> Say who it's for, what happens in it, and how to join. You can start from this:
-      <div class="tpl"><button type="button" class="copy" data-for="tpl-about">Copy</button><pre id="tpl-about">This group is for [who: e.g. instructors and researchers in introductory chemistry]. We use it to [what: share teaching materials, announce events, and ask questions]. Expect [how often: about two posts a month]. Moderators: [two names]. Everyone here follows the STEMEd+ Code of Conduct: https://stemedplus.org/code-of-conduct/</pre></div>
+      <div class="tpl"><button type="button" class="copy" data-for="tpl-about">Copy</button><pre id="tpl-about">This list is for [who: e.g. instructors and researchers in introductory chemistry]. We use it to [what: share teaching materials, announce events, and ask questions]. Expect [how often: about two posts a month]. Moderators: [two names]. Everyone here follows the STEMEd+ Code of Conduct: https://stemedplus.org/code-of-conduct/</pre></div>
     </li>
     <li><strong>Choose who can join.</strong> <em>Public</em>: any STEMEd+ member can join and read. <em>Private</em>: people ask to join and a moderator approves them. <em>Hidden</em>: by invitation only, and the group isn't listed here.</li>
-    <li><strong>Turn on the discussion forum</strong> so members can post and get posts by email.</li>
-    <li><strong>Add a second moderator</strong> so the group isn't stuck when one person is away.</li>
+    <li><strong>Turn on the discussion forum</strong>: it is the list. Then, under <b>Manage → Email Options</b>, set the default to <b>All Email</b> so everyone who joins gets every post.</li>
+    <li><strong>Add a second moderator</strong> so the list isn't stuck when one person is away.</li>
     <li><strong>Post a welcome message.</strong> For example:
-      <div class="tpl"><button type="button" class="copy" data-for="tpl-welcome">Copy</button><pre id="tpl-welcome">Welcome to [group name]! Please introduce yourself with a reply: your name, where you work, and what you hope to get from this group. To get posts by email, open the group's email settings and choose every message or a daily digest. Questions about the group? Write to [moderator names].</pre></div>
+      <div class="tpl"><button type="button" class="copy" data-for="tpl-welcome">Copy</button><pre id="tpl-welcome">Welcome to [group name]! Please introduce yourself with a reply: your name, where you work, and what you hope to get from this list. To get posts by email, open the group's email settings and choose every message or a daily digest. Questions about the group? Write to [moderator names].</pre></div>
     </li>
     <li><strong>Link it from your Site</strong>, if you have one, and share this page with the people you want to invite.</li>
   </ol>
-  <p class="help">Questions or ideas for a group? <a href="https://stemedplus.org/contact-us/">Contact us</a>.</p>
+  </details>
 </section>
 
 <p class="updated" id="updated"></p>
@@ -167,12 +173,12 @@
   }
   function joinButton(g, label) {
     var pub = g.status === 'public';
-    return el('a', { 'class': pub ? 'act' : 'act ask', href: g.url }, label || (pub ? 'Join this group' : 'Ask to join'));
+    return el('a', { 'class': pub ? 'act' : 'act ask', href: g.url }, label || (pub ? 'Join this list' : 'Ask to join'));
   }
   function drawCards() {
     var ul = $('cards'); ul.innerHTML = '';
     var n = data.groups.length, pub = data.groups.filter(function (g) { return g.status === 'public'; }).length;
-    $('find-lead').textContent = n + ' groups: ' + pub + ' open to any STEMEd+ member, ' + (n - pub) + ' private.';
+    $('find-lead').textContent = n + ' lists: ' + pub + ' open to any STEMEd+ member, ' + (n - pub) + ' private.';
     data.groups.forEach(function (g) {
       var li = el('li', { 'class': 'card', id: 'g-' + g.slug });
       var top = el('div', { 'class': 'top' });
@@ -183,12 +189,22 @@
       if (g.about) { var p = el('p', { 'class': 'about' }); linkify(p, g.about); li.appendChild(p); }
       var tags = (g.d || []).concat((g.p || []).map(topicLabel));
       if (tags.length) { var t = el('ul', { 'class': 'tags', 'aria-label': 'Topics' }); tags.forEach(function (x) { t.appendChild(el('li', null, x)); }); li.appendChild(t); }
+      if (g.members) li.appendChild(el('p', { 'class': 'count' }, g.members === 1 ? '1 member' : g.members + ' members'));
+      if (g.related && g.related.length) {
+        var rel = el('p', { 'class': 'related' }); rel.appendChild(document.createTextNode('Members here are also on: '));
+        g.related.forEach(function (r, i) {
+          var to = data.groups.filter(function (x) { return x.id === r.id; })[0];
+          if (i) rel.appendChild(document.createTextNode(', '));
+          rel.appendChild(to ? el('a', { href: '#g-' + to.slug }, r.name) : el('span', null, r.name));
+        });
+        li.appendChild(rel);
+      }
       li.appendChild(joinButton(g));
-      li.appendChild(el('p', { 'class': 'note' }, g.status === 'public' ? 'Sign in, then press Join on the group page.' : 'Sign in, then ask to join; a moderator approves you.'));
+      li.appendChild(el('p', { 'class': 'note' }, g.status === 'public' ? 'Sign in, then press Join on the list\'s page.' : 'Sign in, then ask to join; a moderator approves you.'));
       if (g.site) { var m = el('p', { 'class': 'more' }); m.appendChild(document.createTextNode('Website: ')); m.appendChild(el('a', { href: g.site }, g.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))); li.appendChild(m); }
       ul.appendChild(li);
     });
-    if (!n) ul.appendChild(el('li', null, 'No groups to show right now.'));
+    if (!n) ul.appendChild(el('li', null, 'No lists to show right now.'));
   }
   function username(raw) {
     var s = (raw || '').trim().replace(/^@/, '');
@@ -225,35 +241,35 @@
       var name = p.first_name || p.name || u;
       if (!isMember(p)) {
         box.appendChild(el('h3', null, 'Hi ' + name + ': one step first'));
-        box.appendChild(el('p', null, 'Your Knowledge Commons account isn\'t part of STEMEd+ Commons yet, so you can\'t join STEMEd+ groups. Add STEMEd+ to your account, then come back here.'));
+        box.appendChild(el('p', null, 'Your Knowledge Commons account isn\'t part of STEMEd+ Commons yet, so you can\'t join STEMEd+ lists. Add STEMEd+ to your account, then come back here.'));
         box.appendChild(el('a', { 'class': 'act', href: JOIN }, 'Add STEMEd+ to my account'));
         return render(box);
       }
       var mine = {}; (p.groups || []).forEach(function (g) { mine[g.id] = g.role || 'member'; });
       var inG = data.groups.filter(function (g) { return mine[g.id]; });
       var notG = data.groups.filter(function (g) { return !mine[g.id]; });
-      box.appendChild(el('h3', null, 'Hi ' + name + '. You\'re in ' + inG.length + ' of ' + data.groups.length + ' STEMEd+ groups.'));
+      box.appendChild(el('h3', null, 'Hi ' + name + '. You\'re on ' + inG.length + ' of ' + data.groups.length + ' STEMEd+ lists.'));
       if (inG.length) {
-        box.appendChild(el('p', null, 'You\'re in:'));
+        box.appendChild(el('p', null, 'You\'re on:'));
         var a = el('ul', { 'class': 'mine' });
         inG.forEach(function (g) { var li = el('li'); li.appendChild(el('span', null, g.name + (mine[g.id] === 'admin' || mine[g.id] === 'administrator' ? ' (organizer)' : mine[g.id] === 'mod' || mine[g.id] === 'moderator' ? ' (moderator)' : ''))); li.appendChild(el('a', { 'class': 'act in', href: g.url }, 'Open')); a.appendChild(li); });
         box.appendChild(a);
       }
       if (notG.length) {
-        box.appendChild(el('p', null, inG.length ? 'Not yet:' : 'Groups you can join:'));
+        box.appendChild(el('p', null, inG.length ? 'Not yet:' : 'Lists you can join:'));
         var b = el('ul', { 'class': 'mine' });
         notG.forEach(function (g) { var li = el('li'); li.appendChild(el('span', null, g.name + (g.status === 'private' ? ' (private)' : ''))); li.appendChild(joinButton(g)); b.appendChild(li); });
         box.appendChild(b);
-        box.appendChild(el('p', { 'class': 'help' }, 'Each button opens the group on stemedplus.org. Sign in there, then press Join (or ask to join a private group).'));
+        box.appendChild(el('p', { 'class': 'help' }, 'Each button opens the list on stemedplus.org. Sign in there, then press Join (or ask to join a private list).'));
       } else {
-        box.appendChild(el('p', null, 'You\'re in every STEMEd+ group listed here.'));
+        box.appendChild(el('p', null, 'You\'re on every STEMEd+ list here.'));
       }
       var pl = el('p', { 'class': 'help' }); pl.appendChild(document.createTextNode('Groups are read from your public profile: ')); pl.appendChild(el('a', { href: PROFILE_PAGE + encodeURIComponent(u) + '/' }, 'view it')); pl.appendChild(document.createTextNode('. Just joined? It can take a few minutes to show here.')); box.appendChild(pl);
       render(box);
     }).catch(function () {
       var box = el('div', { 'class': 'box' });
       box.appendChild(el('h3', null, 'We couldn\'t reach STEMEd+ profiles just now'));
-      box.appendChild(el('p', null, 'Please try again in a few minutes. You can still join any group from the list above.'));
+      box.appendChild(el('p', null, 'Please try again in a few minutes. You can still join any list from the ones above.'));
       render(box);
     });
   }
@@ -271,7 +287,7 @@
     $('updated').textContent = 'Group list updated ' + when + ' from stemedplus.org.' + (d.status && !d.status.ok ? ' Today\'s update failed, so this is the last good list.' : '');
     var q = new URLSearchParams(location.hash.slice(1)).get('u');
     if (q) { $('who').value = q; $('check-form').requestSubmit(); }
-  }).catch(function () { $('find-lead').textContent = 'The group list could not be loaded. Please try again later, or browse groups on stemedplus.org.'; });
+  }).catch(function () { $('find-lead').textContent = 'The lists could not be loaded. Please try again later, or browse groups on stemedplus.org.'; });
 })();
 </script>
 </body>
