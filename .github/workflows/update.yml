@@ -34,7 +34,7 @@ jobs:
       - name: Keep the page as a download
         uses: actions/upload-artifact@v5
         with:
-          name: stemed-groups-page
+          name: stemed-lists-page
           path: output
           retention-days: 14
       - name: Prepare the page for GitHub Pages

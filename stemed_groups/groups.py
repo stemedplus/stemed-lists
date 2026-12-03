@@ -11,7 +11,7 @@ import urllib.request
 from . import tagging
 
 API = "https://stemedplus.org/wp-json/buddypress/v1/groups"
-UA = "stemed-groups (https://github.com/stemedplus/stemed-groups)"
+UA = "stemed-lists (https://github.com/stemedplus/stemed-lists)"
 
 # Demonstration and test groups that should not be listed, by the last part of their address.
 SKIP_SLUGS = {"stemed-showcase-groups", "stemed-showcase-private-group", "scotts-test-group"}
