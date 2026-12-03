@@ -43,6 +43,9 @@
   .act.in { background: var(--pale); color: var(--green); border-color: #9cc09c; }
   .card .note { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
   .card .more { margin-top: auto; font-size: 14px; }
+  .everyone { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin: 6px 0 18px; padding: 16px 18px; border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 14px; background: var(--pale); max-width: 960px; }
+  .everyone div { flex: 1 1 420px; }
+  .everyone .act { margin: 0; }
   .card .count { margin: -4px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); }
   .card .related { margin: 0; font-size: 14px; }
   .card:target { outline: 3px solid var(--green); outline-offset: 2px; }
@@ -89,6 +92,10 @@
 
 <section id="find" aria-labelledby="find-h">
   <h2 id="find-h">Find a list</h2>
+  <div class="everyone">
+    <div><strong>Start here: the STEMEd+ members list.</strong> The list for everyone on STEMEd+ Commons. About once a month it brings the STEMEd+ Roundup: funding and job deadlines and events coming up, and what's new across STEMEd+. Sign in, then press <b>Join Group</b>.</div>
+    <a class="act" href="https://stemedplus.org/stemed-groups/stemed-commons-discussion-group/">Join the members list</a>
+  </div>
   <p class="lead" id="find-lead">Loading lists…</p>
   <details class="how">
     <summary>How joining works</summary>
