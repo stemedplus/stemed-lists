@@ -66,5 +66,24 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(status["kept"], 1)
 
 
+
+class RelatedTest(unittest.TestCase):
+    def test_counts_and_related_without_names(self):
+        listed = [{"id": 1, "name": "A", "status": "public"}, {"id": 2, "name": "B", "status": "public"},
+                  {"id": 3, "name": "C", "status": "public"}, {"id": 4, "name": "Private", "status": "private"}]
+        people = {1: ["u1", "u2", "u3"], 2: ["u1", "u2"], 3: ["u3"]}
+        def get(url):
+            gid = int(url.split("/groups/")[1].split("/")[0]); page = int(url.split("&page=")[1].split("&")[0])
+            names = people.get(gid, [])
+            return [{"user_login": n} for n in names] if page == 1 else []
+        groups.add_related(listed, get)
+        a, b, c, p = listed
+        self.assertEqual((a["members"], b["members"], c["members"]), (3, 2, 1))
+        self.assertEqual(a["related"], [{"id": 2, "name": "B", "shared": 2}])   # one shared person isn't enough
+        self.assertEqual(c["related"], [])
+        self.assertNotIn("members", p)                                         # private lists stay private
+        self.assertNotIn("u1", json.dumps(listed))                             # no usernames kept
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -81,3 +81,54 @@ def directory(raws: list) -> list:
     """Listed groups: public first, then private, each by name."""
     groups = [g for g in (tidy(r) for r in raws) if g]
     return sorted(groups, key=lambda g: (g["status"] != "public", g["name"].lower()))
+
+
+# Only id and username are asked for: some members' full profiles make the API fail with a server error, and any
+# page that includes them fails too. With just these two fields every page reads.
+MEMBERS = API + "/{id}/members?per_page=100&page={page}&_fields=id,user_login"
+PAGE = 100
+MIN_SHARED = 2                                             # one shared person (often a site admin) isn't a link
+
+
+def member_logins(group_id: int, get=fetch, max_pages: int = 100) -> set:
+    """Usernames in a public group, read 100 at a time. Used only to count members and shared members:
+    no names are kept."""
+    out, page = set(), 1
+    while page <= max_pages:
+        batch = get(MEMBERS.format(id=group_id, page=page))
+        if not isinstance(batch, list):
+            break
+        out |= {str(m.get("user_login") or m.get("id")) for m in batch if isinstance(m, dict)}
+        if len(batch) < PAGE:
+            break
+        page += 1
+    return out
+
+
+def add_related(listed: list, get=fetch) -> list:
+    """Give each public list its member count and the other lists it shares members with (counts only).
+    Private lists' members aren't public, so they get neither. If a list's members can't be read, it is skipped."""
+    members = {}
+    for g in listed:
+        if g.get("status") != "public":
+            continue
+        try:
+            members[g["id"]] = member_logins(g["id"], get)
+        except Exception:
+            continue
+    for g in listed:
+        mine = members.get(g["id"])
+        if mine is None:
+            continue
+        g["members"] = len(mine)
+        related = []
+        for other in listed:
+            theirs = members.get(other["id"])
+            if other is g or theirs is None:
+                continue
+            shared = len(mine & theirs)
+            if shared >= MIN_SHARED:
+                related.append({"id": other["id"], "name": other["name"], "shared": shared})
+        g["related"] = sorted(related, key=lambda r: -r["shared"])[:3]
+    return listed
+
