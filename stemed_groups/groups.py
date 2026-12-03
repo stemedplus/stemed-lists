@@ -83,12 +83,15 @@ def directory(raws: list) -> list:
     return sorted(groups, key=lambda g: (g["status"] != "public", g["name"].lower()))
 
 
-MEMBERS = API + "/{id}/members?per_page=20&page={page}"   # larger pages make the API fail
+# Only id and username are asked for: some members' full profiles make the API fail with a server error, and any
+# page that includes them fails too. With just these two fields every page reads.
+MEMBERS = API + "/{id}/members?per_page=100&page={page}&_fields=id,user_login"
+PAGE = 100
 MIN_SHARED = 2                                             # one shared person (often a site admin) isn't a link
 
 
 def member_logins(group_id: int, get=fetch, max_pages: int = 100) -> set:
-    """Usernames in a public group, read 20 at a time. Used only to count members and shared members:
+    """Usernames in a public group, read 100 at a time. Used only to count members and shared members:
     no names are kept."""
     out, page = set(), 1
     while page <= max_pages:
@@ -96,7 +99,7 @@ def member_logins(group_id: int, get=fetch, max_pages: int = 100) -> set:
         if not isinstance(batch, list):
             break
         out |= {str(m.get("user_login") or m.get("id")) for m in batch if isinstance(m, dict)}
-        if len(batch) < 20:
+        if len(batch) < PAGE:
             break
         page += 1
     return out
