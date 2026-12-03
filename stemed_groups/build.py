@@ -16,7 +16,8 @@ from pathlib import Path
 from . import groups, tagging
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE_URL = "https://stemedplus.github.io/stemed-groups/"
+SITE_URL = "https://stemedplus.github.io/stemed-lists/"
+OLD_SITE_URL = "https://stemedplus.github.io/stemed-groups/"   # the address before the board was renamed
 
 
 def gather(from_file=None, previous=None):
@@ -37,7 +38,10 @@ def gather(from_file=None, previous=None):
 
 
 def _previous():
-    return groups.fetch(SITE_URL + "groups.json").get("groups", [])
+    try:
+        return groups.fetch(SITE_URL + "groups.json").get("groups", [])
+    except Exception:                                         # the first run at the new address
+        return groups.fetch(OLD_SITE_URL + "groups.json").get("groups", [])
 
 
 def build(out: Path, from_file=None, now=None) -> dict:

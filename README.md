@@ -1,6 +1,6 @@
 # STEMEd+ Lists (the STEMEd+ Groups board)
 
-**Live page:** https://stemedplus.github.io/stemed-groups/
+**Live page:** https://stemedplus.github.io/stemed-lists/ (it was at /stemed-groups/; that address forwards here)
 
 On STEMEd+ Commons, groups are used as email lists and nothing else: join one and every post comes by email,
 reply by email to answer. This page is their front door. It has three parts:
